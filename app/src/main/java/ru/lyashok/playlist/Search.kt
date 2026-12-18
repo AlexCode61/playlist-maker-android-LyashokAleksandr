@@ -27,15 +27,23 @@ fun SearchScreen() {
                 }
             },
             trailingIcon = {
-                if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                if (query.isNotEmpty()) IconButton(onClick = { query = ""; model.search("") }) {
                     Icon(Icons.Default.Clear, stringResource(R.string.clear))
                 }
             })
         when (val state = model.state) {
             SearchState.Initial -> Unit
             SearchState.Searching -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            SearchState.Fail -> Text(stringResource(R.string.error))
+            SearchState.Fail -> Column {
+                Icon(Icons.Default.Warning, null)
+                Text(stringResource(R.string.error))
+                Button(onClick = { model.search(model.lastQuery) }) { Text(stringResource(R.string.retry)) }
+            }
             is SearchState.Success -> LazyColumn {
+                if (state.tracks.isEmpty()) item {
+                    Icon(Icons.Default.Search, null)
+                    Text(stringResource(R.string.nothing))
+                }
                 items(state.tracks, key = { it.id }) { track ->
                     ListItem(headlineContent = { Text(track.title) },
                         supportingContent = { Text(track.artist + " · " + track.duration) })
