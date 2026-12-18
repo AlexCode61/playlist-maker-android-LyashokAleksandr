@@ -34,12 +34,19 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlaylistHost(nav: NavHostController) {
+    val library: Library = androidx.lifecycle.viewmodel.compose.viewModel()
     val routes = linkedMapOf("home" to R.string.app_name, "search" to R.string.search,
         "lists" to R.string.lists, "settings" to R.string.settings)
     val route = nav.currentBackStackEntryAsState().value?.destination?.route ?: "home"
+    val titleId = when (route) {
+        "new" -> R.string.create
+        "track" -> R.string.details
+        "playlist/{id}" -> R.string.lists
+        else -> routes[route] ?: R.string.app_name
+    }
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(stringResource(routes[route] ?: R.string.app_name)) },
+            TopAppBar(title = { Text(stringResource(titleId)) },
                 navigationIcon = {
                     if (route != "home") IconButton(onClick = { nav.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, stringResource(R.string.back))
@@ -68,7 +75,8 @@ fun PlaylistHost(nav: NavHostController) {
             }
             composable("search") { SearchScreen() }
             composable("settings") { Settings() }
-            composable("lists") { Text(stringResource(R.string.empty)) }
+            composable("lists") { Playlists(library, nav) }
+            composable("new") { CreatePlaylist(library, nav) }
         }
     }
 }

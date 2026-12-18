@@ -19,4 +19,13 @@
     <string name="retry">Обновить</string>
     <string name="nothing">Ничего не найдено</string>
     <string name="unknown">Неизвестно</string>
+    <string name="create">Новый плейлист</string>
+    <string name="name">Название</string>
+    <string name="description">Описание</string>
+    <string name="save">Сохранить</string>
+    <string name="count">Треков • %1$d</string>
+    <string name="add">Добавить в плейлист</string>
+    <string name="details">О треке</string>
+    <string name="favorites">Избранное</string>
+    <string name="cover">Выбрать обложку</string>
 </resources>
