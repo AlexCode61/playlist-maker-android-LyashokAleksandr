@@ -14,18 +14,33 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun SearchScreen() {
+    val model: SearchViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
-    OutlinedTextField(value = query, onValueChange = { query = it },
-        singleLine = true, modifier = Modifier.fillMaxWidth(),
-        placeholder = { Text(stringResource(R.string.search)) },
-        leadingIcon = {
-            IconButton(onClick = { query = query.trim() }) {
-                Icon(Icons.Default.Search, stringResource(R.string.search))
+    fun submit() = model.search(query)
+    Column {
+        OutlinedTextField(value = query, onValueChange = { query = it },
+            singleLine = true, modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(stringResource(R.string.search)) },
+            leadingIcon = {
+                IconButton(onClick = { submit() }) {
+                    Icon(Icons.Default.Search, stringResource(R.string.search))
+                }
+            },
+            trailingIcon = {
+                if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                    Icon(Icons.Default.Clear, stringResource(R.string.clear))
+                }
+            })
+        when (val state = model.state) {
+            SearchState.Initial -> Unit
+            SearchState.Searching -> LinearProgressIndicator(Modifier.fillMaxWidth())
+            SearchState.Fail -> Text(stringResource(R.string.error))
+            is SearchState.Success -> LazyColumn {
+                items(state.tracks, key = { it.id }) { track ->
+                    ListItem(headlineContent = { Text(track.title) },
+                        supportingContent = { Text(track.artist + " · " + track.duration) })
+                }
             }
-        },
-        trailingIcon = {
-            if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
-                Icon(Icons.Default.Clear, stringResource(R.string.clear))
-            }
-        })
+        }
+    }
 }

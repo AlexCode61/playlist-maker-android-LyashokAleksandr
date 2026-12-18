@@ -15,4 +15,8 @@
     <string name="course">https://practicum.yandex.ru/android-developer/</string>
     <string name="agreement">https://yandex.ru/legal/practicum_offer/</string>
     <string name="unsupported">Нет подходящего приложения</string>
+    <string name="error">Не удалось загрузить треки</string>
+    <string name="retry">Обновить</string>
+    <string name="nothing">Ничего не найдено</string>
+    <string name="unknown">Неизвестно</string>
 </resources>
