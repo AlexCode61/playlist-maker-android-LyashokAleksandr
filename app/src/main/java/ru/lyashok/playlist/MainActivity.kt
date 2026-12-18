@@ -66,8 +66,8 @@ fun PlaylistHost(nav: NavHostController) {
                     }
                 }
             }
-            composable("search") { Text(stringResource(R.string.search)) }
-            composable("settings") { Text(stringResource(R.string.settings)) }
+            composable("search") { SearchScreen() }
+            composable("settings") { Settings() }
             composable("lists") { Text(stringResource(R.string.empty)) }
         }
     }

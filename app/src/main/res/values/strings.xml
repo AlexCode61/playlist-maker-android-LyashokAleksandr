@@ -5,4 +5,14 @@
     <string name="lists">Плейлисты</string>
     <string name="back">Назад</string>
     <string name="empty">Здесь пока пусто</string>
+    <string name="clear">Очистить</string>
+    <string name="share">Поделиться приложением</string>
+    <string name="mail">Написать разработчикам</string>
+    <string name="terms">Пользовательское соглашение</string>
+    <string name="subject">Отзыв о Playlist Maker</string>
+    <string name="body">Спасибо разработчикам Playlist Maker!</string>
+    <string name="address">support@practicum.yandex.ru</string>
+    <string name="course">https://practicum.yandex.ru/android-developer/</string>
+    <string name="agreement">https://yandex.ru/legal/practicum_offer/</string>
+    <string name="unsupported">Нет подходящего приложения</string>
 </resources>
