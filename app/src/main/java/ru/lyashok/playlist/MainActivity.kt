@@ -73,9 +73,10 @@ fun PlaylistHost(nav: NavHostController) {
                     }
                 }
             }
-            composable("search") { SearchScreen() }
+            composable("search") { SearchScreen { library.selected = it; nav.navigate("track") } }
             composable("settings") { Settings() }
             composable("lists") { Playlists(library, nav) }
+            composable("track") { TrackDetails(library, nav) }
             composable("new") { CreatePlaylist(library, nav) }
         }
     }

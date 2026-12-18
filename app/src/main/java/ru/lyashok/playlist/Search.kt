@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SearchScreen() {
+fun SearchScreen(open: (Track) -> Unit) {
     val model: SearchViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
     var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     fun submit() = model.search(query)
@@ -45,7 +45,9 @@ fun SearchScreen() {
                     Text(stringResource(R.string.nothing))
                 }
                 items(state.tracks, key = { it.id }) { track ->
-                    ListItem(headlineContent = { Text(track.title) },
+                    ListItem(modifier = Modifier.clickable { open(track) },
+                        leadingContent = { Cover(track.image, 48) },
+                        headlineContent = { Text(track.title) },
                         supportingContent = { Text(track.artist + " · " + track.duration) })
                 }
             }
