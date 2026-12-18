@@ -77,6 +77,11 @@ fun PlaylistHost(nav: NavHostController) {
             composable("settings") { Settings() }
             composable("lists") { Playlists(library, nav) }
             composable("track") { TrackDetails(library, nav) }
+            composable("playlist/{id}") { entry ->
+                val id = entry.arguments?.getString("id")?.toLongOrNull()
+                val playlist = library.lists.find { it.id == id }
+                if (playlist != null) TrackList(playlist, library, nav)
+            }
             composable("new") { CreatePlaylist(library, nav) }
         }
     }

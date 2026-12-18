@@ -13,7 +13,7 @@ sealed interface SearchState {
 }
 
 class SearchViewModel(
-    private val repository: TracksRepository = TracksRepositoryImpl(Storage())
+    private val repository: TracksRepository = TracksRepositoryImpl(ITunes())
 ) : ViewModel() {
     var state by mutableStateOf<SearchState>(SearchState.Initial)
         private set

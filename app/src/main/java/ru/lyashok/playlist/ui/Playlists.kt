@@ -22,6 +22,7 @@ fun Playlists(library: Library, nav: NavHostController) {
         LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
             items(library.lists, key = { it.id }) { playlist ->
                 ListItem(
+                    modifier = Modifier.clickable { nav.navigate("playlist/${playlist.id}") },
                     headlineContent = { Text(playlist.name) },
                     supportingContent = { Text(stringResource(R.string.count, playlist.tracks.size)) },
                     leadingContent = { Cover(playlist.cover, 60) }
