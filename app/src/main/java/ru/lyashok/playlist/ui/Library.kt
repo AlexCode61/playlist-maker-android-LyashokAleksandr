@@ -1,25 +1,31 @@
 package ru.lyashok.playlist
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.compose.runtime.*
+import kotlinx.coroutines.launch
 
-data class Playlist(val id: Long, val name: String, val description: String,
-    val cover: String = "", val tracks: List<Track> = emptyList())
-
-class Library : ViewModel() {
-    val lists = mutableStateListOf<Playlist>()
+class Library(app: Application) : AndroidViewModel(app) {
+    private val repository: LibraryRepository = LocalLibrary(app)
     var selected by mutableStateOf<Track?>(null)
-    val favorites = mutableStateListOf<Track>()
+    var lists by mutableStateOf(emptyList<Playlist>())
+        private set
+    var favorites by mutableStateOf(emptyList<Track>())
+        private set
 
-    fun create(name: String, description: String, cover: String) {
-        lists.add(Playlist(lists.size.toLong() + 1, name, description, cover))
+    init {
+        viewModelScope.launch { repository.lists.collect { lists = it } }
+        viewModelScope.launch { repository.favorites.collect { favorites = it } }
     }
 
-    fun add(playlist: Playlist, track: Track) {
-        lists[lists.indexOf(playlist)] = playlist.copy(tracks = (playlist.tracks + track).distinctBy { it.id })
+    fun create(name: String, description: String, cover: String) = viewModelScope.launch {
+        repository.create(name, description, cover)
     }
 
-    fun toggle(track: Track) {
-        if (!favorites.removeAll { it.id == track.id }) favorites.add(track)
+    fun add(playlist: Playlist, track: Track) = viewModelScope.launch {
+        repository.add(playlist, track)
     }
+
+    fun toggle(track: Track) = viewModelScope.launch { repository.toggle(track) }
 }

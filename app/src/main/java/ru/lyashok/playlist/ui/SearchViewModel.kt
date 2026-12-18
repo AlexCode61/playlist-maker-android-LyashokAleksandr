@@ -1,6 +1,7 @@
 package ru.lyashok.playlist
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.compose.runtime.*
 import kotlinx.coroutines.*
@@ -12,9 +13,11 @@ sealed interface SearchState {
     data object Fail : SearchState
 }
 
-class SearchViewModel(
+class SearchViewModel(app: Application) : AndroidViewModel(app) {
     private val repository: TracksRepository = TracksRepositoryImpl(ITunes())
-) : ViewModel() {
+    private val history = History(app)
+    val queries = history.rows
+    fun clearHistory() = viewModelScope.launch { history.clear() }
     var state by mutableStateOf<SearchState>(SearchState.Initial)
         private set
     var lastQuery = ""
@@ -32,6 +35,7 @@ class SearchViewModel(
         job = viewModelScope.launch {
             try {
                 val tracks = repository.search(query)
+                history.record(query.trim())
                 ensureActive()
                 state = SearchState.Success(tracks)
             } catch (cancelled: CancellationException) {

@@ -32,7 +32,19 @@ fun SearchScreen(open: (Track) -> Unit) {
                 }
             })
         when (val state = model.state) {
-            SearchState.Initial -> Unit
+            SearchState.Initial -> {
+                val queries by model.queries.collectAsState(emptyList())
+                LazyColumn {
+                    items(queries) { term ->
+                        TextButton(onClick = { query = term; submit() }) { Text(term) }
+                    }
+                    if (queries.isNotEmpty()) item {
+                        TextButton(onClick = { model.clearHistory() }) {
+                            Text(stringResource(R.string.clear_history))
+                        }
+                    }
+                }
+            }
             SearchState.Searching -> LinearProgressIndicator(Modifier.fillMaxWidth())
             SearchState.Fail -> Column {
                 Icon(Icons.Default.Warning, null)
