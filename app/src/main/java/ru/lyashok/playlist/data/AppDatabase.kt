@@ -41,6 +41,12 @@ interface LibraryDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun link(item: Membership)
 
+    @Query("DELETE FROM Membership WHERE playlistId = :playlistId AND trackId = :trackId")
+    suspend fun unlink(playlistId: Long, trackId: Long)
+
+    @Query("DELETE FROM TrackEntity WHERE id = :id AND favorite = 0 AND NOT EXISTS (SELECT 1 FROM Membership WHERE trackId = :id)")
+    suspend fun deleteUnused(id: Long)
+
     @Query("UPDATE TrackEntity SET favorite = NOT favorite WHERE id = :id")
     suspend fun toggle(id: Long)
 }
