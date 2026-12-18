@@ -29,10 +29,18 @@ class LocalLibrary(context: Context) : LibraryRepository {
         }
     }
 
+    override suspend fun remove(playlistId: Long, trackId: Long) {
+        db.withTransaction {
+            dao.unlink(playlistId, trackId)
+            dao.deleteUnused(trackId)
+        }
+    }
+
     override suspend fun toggle(track: Track) {
         db.withTransaction {
             dao.save(track.entity())
             dao.toggle(track.id)
+            dao.deleteUnused(track.id)
         }
     }
 }

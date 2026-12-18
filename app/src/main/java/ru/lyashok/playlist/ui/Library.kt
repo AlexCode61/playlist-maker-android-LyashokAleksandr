@@ -27,5 +27,9 @@ class Library(app: Application) : AndroidViewModel(app) {
         repository.add(playlist, track)
     }
 
+    fun remove(playlistId: Long, trackId: Long) = viewModelScope.launch {
+        repository.remove(playlistId, trackId)
+    }
+
     fun toggle(track: Track) = viewModelScope.launch { repository.toggle(track) }
 }
