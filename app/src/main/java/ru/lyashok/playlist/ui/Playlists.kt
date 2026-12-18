@@ -48,7 +48,24 @@ fun CreatePlaylist(library: Library, nav: NavHostController) {
     var name by rememberSaveable { mutableStateOf("") }
     var description by rememberSaveable { mutableStateOf("") }
     var cover by rememberSaveable { mutableStateOf("") }
+    val resolver = androidx.compose.ui.platform.LocalContext.current.contentResolver
+    val picker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                resolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                cover = uri.toString()
+            } catch (_: SecurityException) {
+                cover = ""
+            }
+        }
+    }
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (cover.isNotBlank()) Cover(cover, 120)
+        TextButton(onClick = { picker.launch(arrayOf("image/*")) }) {
+            Text(stringResource(R.string.cover))
+        }
         OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.name)) }, singleLine = true)
         OutlinedTextField(description, { description = it }, Modifier.fillMaxWidth(),

@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
 fun PlaylistHost(nav: NavHostController) {
     val library: Library = androidx.lifecycle.viewmodel.compose.viewModel()
     val routes = linkedMapOf("home" to R.string.app_name, "search" to R.string.search,
-        "lists" to R.string.lists, "settings" to R.string.settings)
+        "lists" to R.string.lists, "favorites" to R.string.favorites, "settings" to R.string.settings)
     val route = nav.currentBackStackEntryAsState().value?.destination?.route ?: "home"
     val titleId = when (route) {
         "new" -> R.string.create
@@ -64,6 +64,7 @@ fun PlaylistHost(nav: NavHostController) {
                             shape = MaterialTheme.shapes.large) {
                             Icon(when (key) {
                                 "search" -> Icons.Default.Search
+                                "favorites" -> Icons.Default.Favorite
                                 "settings" -> Icons.Default.Settings
                                 else -> Icons.Default.List
                             }, null)
@@ -76,6 +77,9 @@ fun PlaylistHost(nav: NavHostController) {
             composable("search") { SearchScreen { library.selected = it; nav.navigate("track") } }
             composable("settings") { Settings() }
             composable("lists") { Playlists(library, nav) }
+            composable("favorites") {
+                TrackList(Playlist(-1, stringResource(R.string.favorites), "", tracks = library.favorites), library, nav)
+            }
             composable("track") { TrackDetails(library, nav) }
             composable("playlist/{id}") { entry ->
                 val id = entry.arguments?.getString("id")?.toLongOrNull()

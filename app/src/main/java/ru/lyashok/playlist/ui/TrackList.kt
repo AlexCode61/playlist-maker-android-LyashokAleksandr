@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TrackList(playlist: Playlist, library: Library, nav: NavHostController) {
     LazyColumn {
@@ -24,7 +25,10 @@ fun TrackList(playlist: Playlist, library: Library, nav: NavHostController) {
         }
         items(playlist.tracks, key = { it.id }) { track ->
             ListItem(
-                modifier = Modifier.clickable { library.selected = track; nav.navigate("track") },
+                modifier = Modifier.combinedClickable(
+                    onClick = { library.selected = track; nav.navigate("track") },
+                    onLongClick = { if (playlist.id == -1L) library.toggle(track) }
+                ),
                 leadingContent = { Cover(track.image, 48) },
                 headlineContent = { Text(track.title) },
                 supportingContent = { Text(track.artist + " · " + track.duration) }
